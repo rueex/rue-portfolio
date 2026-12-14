@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090609">
+<title>Rue ♡ | Portfolio</title>
+<style>
+:root{--bg:#080508;--panel:#130b12;--panel2:#1b0c17;--pink:#f06aa9;--hot:#ff3d91;--soft:#f6b3d2;--muted:#bd8ba6;--line:#71284d;--white:#f9eaf2;--shadow:0 0 28px #f03c8a18}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,sans-serif;background-image:radial-gradient(#7d245522 1px,transparent 1px);background-size:20px 20px;overflow-x:hidden}
+@media (pointer:fine){body.custom-heart-cursor,body.custom-heart-cursor a,body.custom-heart-cursor button{cursor:none!important}}
+#heartCursor{position:fixed;left:0;top:0;z-index:1000;pointer-events:none;width:28px;height:28px;max-width:28px;max-height:28px;overflow:hidden;opacity:0;transform:translate(-50%,-50%) rotate(-12deg) scale(.8);transition:opacity .12s,transform .12s;filter:drop-shadow(0 2px 5px #f03c8a66)}
+#heartCursor.visible{opacity:1;transform:translate(-50%,-50%) rotate(-12deg) scale(1)}
+#heartCursor svg{display:block;width:100%;height:100%}
+.avatar{will-change:transform;transition:filter .3s,transform .16s ease-out}
+.avatar.looking{filter:drop-shadow(0 0 30px #f03c8a66)}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{max-width:1200px;margin:auto;padding:0 24px}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(90deg,#f03c8a08,transparent 20%,transparent 80%,#f03c8a08)}
+header{position:sticky;top:0;z-index:20;background:#090609ed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-family:Georgia,serif;font-style:italic;font-size:30px;color:var(--pink);letter-spacing:-1px}.navlinks{display:flex;gap:24px;font-size:13px;color:var(--soft)}.navlinks a{transition:.2s}.navlinks a:hover,.navlinks a.active{color:white;text-shadow:0 0 12px var(--hot)}.navright{display:flex;gap:10px}.iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--pink);border-radius:12px;padding:8px 11px;transition:.2s}.iconbtn:hover{transform:rotate(-8deg);box-shadow:0 0 14px #f03c8a44}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:48px 0 34px;min-height:500px}.visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:400px}.avatar{width:min(100%,390px);max-height:440px;object-fit:contain;filter:drop-shadow(0 0 22px #e83e8c33);animation:float 4.5s ease-in-out infinite;transition:filter .3s}.avatar:hover{filter:drop-shadow(0 0 30px #f03c8a77)}.photo{position:absolute;width:145px;height:185px;right:4%;bottom:10%;object-fit:cover;transform:rotate(7deg);border:5px solid #f18ab9;background:#160b13;box-shadow:0 0 0 2px #321326,0 10px 28px #0009;border-radius:4px;transition:.35s}.photo:hover{transform:rotate(0) scale(1.08);z-index:3}.sticker{position:absolute;color:var(--pink);font-size:32px;animation:twinkle 2.6s ease-in-out infinite}.sticker.s1{top:10%;left:7%;transform:rotate(-15deg)}.sticker.s2{right:3%;top:12%;font-size:25px;animation-delay:.7s}.sticker.s3{bottom:4%;left:10%;font-size:22px;animation-delay:1.2s}
+.eyebrow{color:var(--pink);letter-spacing:3px;text-transform:uppercase;font-size:11px}.hero h1{font-size:clamp(48px,8vw,92px);line-height:.94;margin:14px 0;color:var(--pink);font-family:Georgia,serif;font-style:italic;text-shadow:0 0 30px #f03c8a22}.hero h1 span{color:var(--white)}.subtitle{font-family:Georgia,serif;font-style:italic;color:var(--soft);font-size:20px}.intro{line-height:1.8;color:#e6bfd2;max-width:490px}.cta{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--pink);color:var(--pink);padding:12px 19px;border-radius:30px;margin-top:16px;transition:.25s}.cta:hover{background:var(--pink);color:#160812;box-shadow:0 0 22px #f03c8a44;transform:translateY(-2px)}
+.section{padding:20px 0 34px;scroll-margin-top:90px}.section-title{font:italic 28px Georgia,serif;color:var(--pink);margin:0 0 17px}.cards{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:linear-gradient(145deg,#160d15,#0e080d);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}.card:hover{transform:translateY(-3px);border-color:#d64d8d;box-shadow:0 8px 30px #f03c8a1b}.card:after{content:"✧";position:absolute;right:14px;top:10px;color:#9c3c69;font-size:18px;pointer-events:none}.about{grid-column:span 4}.doing{grid-column:span 5}.languages{grid-column:span 3}.skills{grid-column:span 3}.interests{grid-column:span 5}.vibes{grid-column:span 4}.projects{grid-column:span 7}.contact{grid-column:span 5}
+.card h3{font:italic 22px Georgia,serif;color:var(--pink);margin:0 0 14px}.card p{font-size:13px;line-height:1.75;color:#dfbfd0;margin:0 0 10px}.factlist,.plainlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}.factlist li,.plainlist li{font-size:13px;color:#e4bfd0;display:flex;gap:10px;align-items:flex-start}.bullet{color:var(--pink)}.lang{display:grid;grid-template-columns:25px 1fr;gap:9px;margin:10px 0;font-size:13px}.lang small{display:block;color:var(--muted);margin-top:2px}.tagwrap{display:flex;flex-wrap:wrap;gap:8px}.tag{border:1px solid #7e2b55;border-radius:30px;padding:7px 11px;color:var(--soft);font-size:12px;background:#1a0c16;transition:.2s}.tag:hover{background:#40132d;transform:scale(1.04)}.skillgroup{margin-bottom:15px}.skillgroup b{display:block;font-size:12px;font-weight:500;margin-bottom:8px;color:#f0cadd}.skillchips{display:flex;flex-wrap:wrap;gap:7px}.skill{background:#291020;border:1px solid #54203b;color:#f5a9ce;padding:7px 9px;border-radius:9px;font-size:12px;transition:.2s}.skill:hover{background:#501633;transform:translateY(-2px)}
+.projectgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.project{min-height:125px;border:1px solid #743052;border-radius:12px;background:#0b080c;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px;transition:.25s;cursor:pointer}.project:hover{transform:translateY(-5px);background:#24101d;box-shadow:0 0 20px #f03c8a22}.project .symbol{font-size:26px;color:var(--pink)}.project b{font-size:12px;color:var(--soft);margin:8px 0}.project small{color:var(--muted);font-size:10px}
+.contact a{color:var(--soft)}.contact a:hover{color:var(--pink)}.contactline{display:flex;gap:10px;margin:12px 0;font-size:13px;overflow-wrap:anywhere}.contactline a{transition:.2s}.contactline a:hover{padding-left:4px}
+footer{border-top:1px solid var(--line);padding:18px 0;color:#b77d9b;font-size:12px;text-align:center;margin-top:18px}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+#topBtn{position:fixed;right:20px;bottom:20px;z-index:15;opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s;border:1px solid var(--pink);background:#170b14;color:var(--pink);border-radius:13px;padding:10px 13px}#topBtn.show{opacity:1;pointer-events:auto;transform:none}
+.cursor-heart{position:fixed;z-index:99;pointer-events:none;color:var(--pink);font-size:14px;animation:heartpop .8s forwards;text-shadow:0 0 8px #ff3d91}
+body.light{--bg:#f8eaf2;--panel:#fff4fa;--panel2:#fce0ee;--white:#2a1020;--soft:#713453;--muted:#95647e;--line:#d98bb4;--pink:#bc2e72;--hot:#e84d91;background-image:radial-gradient(#d98bb422 1px,transparent 1px)}body.light header{background:#f8eaf2ed}body.light .card{background:linear-gradient(145deg,#fff4fa,#fbe7f1)}body.light .project{background:#fff4fa}body.light .intro,body.light .card p,body.light .factlist li,body.light .plainlist li{color:#6d3b56}
+.modal{position:fixed;inset:0;z-index:50;background:#000b;display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modalbox{width:min(480px,100%);border:1px solid var(--pink);border-radius:20px;background:linear-gradient(145deg,#1c0d18,#0a0609);padding:25px;box-shadow:0 0 45px #f03c8a33;position:relative}.modalbox h3{font:italic 26px Georgia;color:var(--pink);margin:0 0 10px}.modalbox p{font-size:14px;line-height:1.7;color:var(--soft)}.close{position:absolute;right:14px;top:12px;border:1px solid var(--line);border-radius:9px;background:#100810;color:var(--pink);padding:5px 9px}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -9px}}@keyframes twinkle{0%,100%{opacity:.55}50%{opacity:1;text-shadow:0 0 15px var(--hot)}}@keyframes heartpop{0%{opacity:1;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-25px) scale(1.4)}}
+@media(max-width:850px){.navlinks{gap:12px}.hero{grid-template-columns:1fr;gap:0;padding-top:28px}.visual{min-height:330px}.avatar{max-height:350px;width:320px}.photo{width:115px;height:150px;right:12%;bottom:6%}.hero-copy{text-align:center}.intro{margin:auto}.about,.doing,.languages,.skills,.interests,.vibes,.projects,.contact{grid-column:span 6}}
+@media(max-width:580px){.wrap{padding:0 15px}.nav{height:60px}.navlinks{gap:10px;font-size:11px}.navlinks a:nth-child(2),.navlinks a:nth-child(3){display:none}.brand{font-size:25px}.hero{padding-top:15px}.visual{min-height:280px}.avatar{width:265px;max-height:300px}.photo{width:95px;height:125px}.hero h1{font-size:58px}.subtitle{font-size:17px}.about,.doing,.languages,.skills,.interests,.vibes,.projects,.contact{grid-column:span 12}.projectgrid{grid-template-columns:repeat(2,1fr)}.section-title{font-size:25px}.card{padding:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#home">Rue ♡</a>
+<nav class="navlinks" aria-label="Main navigation"><a href="#home" class="active">✦ Home</a><a href="#about">✧ About</a><a href="#skills">⌘ Skills</a><a href="#projects">♡ Projects</a><a href="#contact">✉ Contact</a></nav>
+<div class="navright"><button class="iconbtn" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle theme">☾</button><button class="iconbtn" id="sparkleBtn" aria-label="Toggle sparkle cursor" title="Sparkle cursor">✧</button></div>
+</div></header>
+<div id="heartCursor" aria-hidden="true">
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 28S3 20.3 3 10.8C3 5.2 10.1 2.4 16 9.1 21.9 2.4 29 5.2 29 10.8 29 20.3 16 28 16 28Z" fill="#ff6cab" stroke="#7e214b" stroke-width="1.7"/>
+<path d="M7.2 11.1c.3-2.3 2.3-3.7 4.5-3.3" fill="none" stroke="#ffd1e6" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M16 25.3S6.1 19 6.1 11.6" fill="none" stroke="#d83d83" stroke-width="1.2" stroke-linecap="round"/>
+</svg>
+</div>
+<main class="wrap" id="top">
+<section class="hero" id="home">
+<div class="visual"><span class="sticker s1">✧</span><span class="sticker s2">♡ ✦</span><span class="sticker s3">୨୧</span>
+<img class="avatar" src="assets/chibi-avatar.webp" alt="Rue's gothic chibi avatar">
+<img class="photo" src="assets/selfie.webp" alt="Rue's portrait photo">
+</div>
+<div class="hero-copy"><div class="eyebrow">✦ welcome to my little corner ✦</div><h1>Rue <span>♡</span></h1><div class="subtitle">Team Leader · Developer · Gamer</div>
+<p class="intro">Hey, I'm Rue ♡ A curious mind, a creative soul, and a girl who never stops learning. I love turning ideas into things you can click, explore, and enjoy.</p><a class="cta" href="#about">Explore my world ↓</a>
+</div></section>
+<section class="section reveal" id="about"><div class="cards">
+<article class="card about"><h3>About Me ✧</h3><p>I'm Rue, 24 years old, a Team Leader with a passion for technology, creativity, and all things tech ♡</p><p>I love coding, gaming, learning new languages, and building cool things!</p><ul class="factlist"><li><span class="bullet">♙</span> Age: 24</li><li><span class="bullet">☾</span> Zodiac: Pisces ♓</li><li><span class="bullet">♫</span> MBTI: INFP</li></ul></article>
+<article class="card doing"><h3>What I Do ♡</h3><ul class="plainlist"><li><span class="bullet">★</span> Team Leader in a company</li><li><span class="bullet">★</span> Excel & Outlook Pro</li><li><span class="bullet">★</span> Freelance Web Developer</li><li><span class="bullet">★</span> HTML · CSS · JavaScript</li><li><span class="bullet">★</span> Learning C++ & C#</li><li><span class="bullet">★</span> Building Websites & Apps</li></ul><p style="text-align:right;font:italic 18px Georgia;color:var(--pink);margin-top:14px">Code. Create. Repeat. ♡</p></article>
+<article class="card languages"><h3>Languages 🌐</h3><div class="lang"><span>🇪🇬</span><div>العربية<small>Native</small></div></div><div class="lang"><span>🇬🇧</span><div>English<small>Fluent</small></div></div><div class="lang"><span>🇯🇵</span><div>日本語<small>Learning</small></div></div><div class="lang"><span>🇹🇷</span><div>Türkçe<small>Learning</small></div></div><p style="font:italic 16px Georgia;color:var(--pink)">Let's talk! ♡</p></article>
+</div></section>
+<section class="section reveal" id="skills"><div class="cards">
+<article class="card skills"><h3>Skills ✧</h3><div class="skillgroup"><b>Office Tools:</b><div class="skillchips"><span class="skill">Excel</span><span class="skill">Outlook</span><span class="skill">Office</span></div></div><div class="skillgroup"><b>Web Development:</b><div class="skillchips"><span class="skill">HTML5</span><span class="skill">CSS3</span><span class="skill">JavaScript</span></div></div><div class="skillgroup"><b>Programming:</b><div class="skillchips"><span class="skill">C++</span><span class="skill">C#</span></div></div><p>Always learning ♡</p></article>
+<article class="card interests"><h3>My Interests ♡</h3><ul class="plainlist"><li><span class="bullet">☑</span> Gaming</li><li><span class="bullet">☑</span> Coding & Development</li><li><span class="bullet">☑</span> Anime & K-Dramas</li><li><span class="bullet">☑</span> Languages</li><li><span class="bullet">☑</span> Aesthetic Stuff ♡</li></ul></article>
+<article class="card vibes"><h3>Personality & Vibes</h3><div class="tagwrap"><span class="tag">INFP</span><span class="tag">Pisces ♓</span><span class="tag">Dreamer</span><span class="tag">Hard Worker</span><span class="tag">Creative</span><span class="tag">A Little Introverted</span><span class="tag">Big Gamer ♡</span></div><p style="margin-top:18px;border-top:1px solid var(--line);padding-top:12px">♫ Just a girl with big dreams and a love for creating.</p></article>
+</div></section>
+<section class="section reveal" id="projects"><div class="cards">
+<article class="card projects"><h3>Featured Projects ✧</h3><div class="projectgrid">
+<button class="project" data-project="web"><span class="symbol">⌘</span><b>Web Projects</b><small>HTML · CSS · JS</small></button>
+<button class="project" data-project="creative"><span class="symbol">▣</span><b>Creative Websites</b><small>Freelance work</small></button>
+<button class="project" data-project="game"><span class="symbol">🎮</span><b>Game Dev Journey</b><small>C++ · C# · WIP</small></button>
+</div><p style="margin-top:13px">Click a project card to peek at its details ♡</p></article>
+<article class="card contact"><h3>Get In Touch ♡</h3><p>Feel free to reach out for collaborations, freelance projects, or just to say hi!</p><div class="contactline"><span class="bullet">✉</span><a href="mailto:rwanahmedd21@yahoo.com">rwanahmedd21@yahoo.com</a></div><div class="contactline"><span class="bullet">⌘</span><a href="https://github.com/rueex" target="_blank" rel="noopener">github.com/rueex</a></div><div class="contactline"><span class="bullet">◎</span><a href="https://www.instagram.com/thecuriouslifeofrue/" target="_blank" rel="noopener">@thecuriouslifeofrue</a></div><div class="contactline"><span class="bullet">♡</span><a href="#home">Back to top</a></div><p style="color:var(--pink);font-style:italic;margin-top:16px">Thanks for visiting! ♡</p></article>
+</div></section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Rue. All rights reserved. ♡ · Made with a little pink magic</div></footer>
+<button id="topBtn" aria-label="Back to top">↑</button>
+<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalbox"><button class="close" id="modalClose" aria-label="Close project details">×</button><h3 id="modalTitle">Project ♡</h3><p id="modalText"></p><a class="cta" href="#contact" id="modalCta">Let's talk about it →</a></div></div>
+<script>
+const $=s=>document.querySelector(s);
+$('#year').textContent=new Date().getFullYear();
+$('#themeBtn').addEventListener('click',()=>{document.body.classList.toggle('light');$('#themeBtn').textContent=document.body.classList.contains('light')?'☀':'☾'});
+let sparkle=true;$('#sparkleBtn').addEventListener('click',()=>{sparkle=!sparkle;$('#sparkleBtn').textContent=sparkle?'✧':'◇';$('#sparkleBtn').title=sparkle?'Sparkle cursor on':'Sparkle cursor off'});
+document.addEventListener('pointermove',e=>{if(!sparkle||Math.random()>.18)return;const el=document.createElement('span');el.className='cursor-heart';el.textContent=['♡','✧','✦','·'][Math.floor(Math.random()*4)];el.style.left=e.clientX+'px';el.style.top=e.clientY+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),800)});
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObserver.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+const topBtn=$('#topBtn');window.addEventListener('scroll',()=>{topBtn.classList.toggle('show',window.scrollY>420);const sections=['home','about','skills','projects','contact'];let current='home';sections.forEach(id=>{const sec=$('#'+id);if(sec&&sec.getBoundingClientRect().top<150)current=id});document.querySelectorAll('.navlinks a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current))});
+topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+const projectData={web:['Web Projects ♡','A collection of my HTML, CSS, and JavaScript experiments—from responsive layouts to little interactive ideas. Project links can be added here as I publish them.'],creative:['Creative Websites ✧','Freelance web design work with personality, playful details, and a carefully styled user experience. Add a live demo or case study link when ready.'],game:['Game Dev Journey 🎮','My learning corner for C++ and C# as I work toward creating my own games and applications. This one is a work in progress!']};
+const modal=$('#projectModal');document.querySelectorAll('[data-project]').forEach(btn=>btn.addEventListener('click',()=>{const data=projectData[btn.dataset.project];$('#modalTitle').textContent=data[0];$('#modalText').textContent=data[1];modal.classList.add('open');$('#modalClose').focus()}));
+$('#modalClose').addEventListener('click',()=>modal.classList.remove('open'));modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+
+// Custom pink/burgundy heart cursor follows the pointer.
+const heartCursor = $('#heartCursor');
+if (window.matchMedia('(pointer:fine)').matches) {
+  document.body.classList.add('custom-heart-cursor');
+  document.addEventListener('pointermove', e => {
+    heartCursor.style.left = e.clientX + 'px';
+    heartCursor.style.top = e.clientY + 'px';
+    heartCursor.classList.add('visible');
+  });
+  document.addEventListener('pointerleave', () => heartCursor.classList.remove('visible'));
+  document.addEventListener('pointerenter', () => heartCursor.classList.add('visible'));
+}
+
+// Chibi follows the pointer with a subtle lean and switches to a happy pose on hover.
+const chibi = $('.avatar');
+const normalChibi = 'assets/chibi-avatar.webp';
+const happyChibi = 'assets/chibi-happy.png';
+const visual = $('.visual');
+visual.addEventListener('pointermove', e => {
+  const r = visual.getBoundingClientRect();
+  const x = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+  const y = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+  chibi.style.transform = `rotate(${x * 5}deg) translate(${x * 5}px, ${y * 3}px)`;
+  chibi.classList.add('looking');
+});
+visual.addEventListener('pointerleave', () => {
+  chibi.style.transform = '';
+  chibi.classList.remove('looking');
+});
+chibi.addEventListener('pointerenter', () => {
+  chibi.src = happyChibi;
+  chibi.alt = "Rue's chibi avatar happily reacts to the mouse";
+});
+chibi.addEventListener('pointerleave', () => {
+  chibi.src = normalChibi;
+  chibi.alt = "Rue's gothic chibi avatar";
+});
+
+</script>
+</body>
+</html>
